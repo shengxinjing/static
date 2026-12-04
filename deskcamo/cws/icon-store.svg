@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Soft floating elevation shadow (stays safely inside the 64px / 16px@128 transparent margin) -->
+    <filter id="badgeShadow" x="28" y="34" width="456" height="462" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020617" flood-opacity="0.34"/>
+    </filter>
+
+    <!-- Subtle glow for code chevron -->
+    <filter id="cyanBloom" x="84" y="146" width="144" height="220" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Left IDE background gradient -->
+    <linearGradient id="ideBg" x1="64" y1="64" x2="296" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1325"/>
+      <stop offset="55%" stop-color="#0F1C36"/>
+      <stop offset="100%" stop-color="#0A1529"/>
+    </linearGradient>
+
+    <!-- Right Cloud Sheet background gradient -->
+    <linearGradient id="sheetBg" x1="216" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#071F1C"/>
+      <stop offset="55%" stop-color="#0B2D26"/>
+      <stop offset="100%" stop-color="#07211B"/>
+    </linearGradient>
+
+    <!-- Ambient glows -->
+    <radialGradient id="ideAura" cx="148" cy="236" r="168" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheetAura" cx="364" cy="212" r="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#10B981" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Code chevron stroke gradient -->
+    <linearGradient id="chevronGrad" x1="114" y1="176" x2="206" y2="338" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="48%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+
+    <!-- Active emerald cell gradient -->
+    <linearGradient id="activeCellGrad" x1="312" y1="146" x2="408" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <!-- Center diagonal camouflage slash -->
+    <linearGradient id="slashGlowGrad" x1="296" y1="64" x2="216" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="slashCoreGrad" x1="296" y1="64" x2="216" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#A7F3D0"/>
+    </linearGradient>
+
+    <!-- Outer glass rim -->
+    <linearGradient id="outerRim" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#E2E8F0" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.76"/>
+    </linearGradient>
+
+    <!-- Top inner specular sheen -->
+    <linearGradient id="topSheen" x1="256" y1="64" x2="256" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Exact 384x384 squircle clip (96x96 + 16px margin at 128x128) -->
+    <clipPath id="badgeClip">
+      <rect x="64" y="64" width="384" height="384" rx="88"/>
+    </clipPath>
+    <clipPath id="leftHalfClip">
+      <polygon points="64,64 298,64 218,448 64,448"/>
+    </clipPath>
+    <clipPath id="rightHalfClip">
+      <polygon points="298,64 448,64 448,448 218,448"/>
+    </clipPath>
+  </defs>
+
+  <!-- Main 384x384 Centered Squircle Emblem -->
+  <g filter="url(#badgeShadow)">
+    <g clip-path="url(#badgeClip)">
+      <!-- LEFT HALF: Dark IDE Code Workspace -->
+      <g clip-path="url(#leftHalfClip)">
+        <rect x="64" y="64" width="244" height="384" fill="url(#ideBg)"/>
+        <rect x="64" y="64" width="244" height="384" fill="url(#ideAura)"/>
+
+        <!-- Subtle editor gutter & line-number ticks -->
+        <line x1="100" y1="64" x2="100" y2="448" stroke="#1E293B" stroke-width="2.5"/>
+        <rect x="77" y="138" width="12" height="6" rx="3" fill="#475569" fill-opacity="0.7"/>
+        <rect x="77" y="196" width="12" height="6" rx="3" fill="#38BDF8" fill-opacity="0.7"/>
+        <rect x="77" y="254" width="12" height="6" rx="3" fill="#38BDF8" fill-opacity="0.9"/>
+        <rect x="77" y="312" width="12" height="6" rx="3" fill="#475569" fill-opacity="0.7"/>
+        <rect x="77" y="370" width="12" height="6" rx="3" fill="#475569" fill-opacity="0.45"/>
+
+        <!-- Top IDE syntax comment bar -->
+        <rect x="118" y="128" width="54" height="16" rx="8" fill="#818CF8" fill-opacity="0.85"/>
+        <rect x="182" y="128" width="76" height="16" rx="8" fill="#38BDF8" fill-opacity="0.34"/>
+
+        <!-- Bold Sculpted Code Chevron "<" -->
+        <g filter="url(#cyanBloom)">
+          <path d="M196 184 L126 256 L196 328" stroke="url(#chevronGrad)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Clean bottom code token bars -->
+        <rect x="118" y="366" width="38" height="16" rx="8" fill="#38BDF8" fill-opacity="0.9"/>
+        <rect x="166" y="366" width="58" height="16" rx="8" fill="#7DD3FC" fill-opacity="0.45"/>
+      </g>
+
+      <!-- RIGHT HALF: Cloud Sheet Grid Workspace -->
+      <g clip-path="url(#rightHalfClip)">
+        <rect x="210" y="64" width="238" height="384" fill="url(#sheetBg)"/>
+        <rect x="210" y="64" width="238" height="384" fill="url(#sheetAura)"/>
+
+        <!-- Subtle spreadsheet grid hairlines -->
+        <line x1="210" y1="138" x2="448" y2="138" stroke="#134E41" stroke-width="2" stroke-opacity="0.7"/>
+        <line x1="210" y1="226" x2="448" y2="226" stroke="#134E41" stroke-width="2" stroke-opacity="0.7"/>
+        <line x1="210" y1="312" x2="448" y2="312" stroke="#134E41" stroke-width="2" stroke-opacity="0.7"/>
+        <line x1="306" y1="64" x2="306" y2="448" stroke="#134E41" stroke-width="2" stroke-opacity="0.7"/>
+
+        <!-- Top sheet column header pills -->
+        <rect x="318" y="100" width="84" height="18" rx="9" fill="#10B981" fill-opacity="0.24"/>
+
+        <!-- Row 1: Left peeking cell + Hero Active Emerald Cell -->
+        <rect x="234" y="152" width="60" height="60" rx="14" fill="#0B3B2E" stroke="#34D399" stroke-opacity="0.38" stroke-width="2.5"/>
+        <rect x="316" y="152" width="94" height="60" rx="14" fill="url(#activeCellGrad)" stroke="#A7F3D0" stroke-width="4"/>
+        <rect x="334" y="175" width="58" height="14" rx="7" fill="#ECFDF5"/>
+        <!-- Iconic Spreadsheet Fill-Handle Square -->
+        <rect x="398" y="200" width="16" height="16" rx="4" fill="#ECFDF5" stroke="#065F46" stroke-width="3"/>
+
+        <!-- Row 2: Two balanced grid cells -->
+        <rect x="234" y="240" width="60" height="58" rx="14" fill="#10B981" fill-opacity="0.72"/>
+        <rect x="316" y="240" width="94" height="58" rx="14" fill="#0C3F31" stroke="#34D399" stroke-opacity="0.48" stroke-width="2.5"/>
+        <rect x="334" y="262" width="54" height="14" rx="7" fill="#6EE7B7" fill-opacity="0.88"/>
+
+        <!-- Row 3: Summary emerald bar -->
+        <rect x="224" y="326" width="70" height="56" rx="14" fill="#0C3F31" stroke="#34D399" stroke-opacity="0.4" stroke-width="2.5"/>
+        <rect x="316" y="326" width="94" height="56" rx="14" fill="#34D399" fill-opacity="0.9"/>
+        <rect x="334" y="347" width="46" height="14" rx="7" fill="#064E3B" fill-opacity="0.78"/>
+      </g>
+
+      <!-- Signature Diagonal Camouflage / Code Slash "/" -->
+      <line x1="298" y1="62" x2="218" y2="450" stroke="#060B16" stroke-width="22"/>
+      <line x1="298" y1="62" x2="218" y2="450" stroke="url(#slashGlowGrad)" stroke-opacity="0.32" stroke-width="14"/>
+      <line x1="298" y1="62" x2="218" y2="450" stroke="url(#slashCoreGrad)" stroke-width="7.5" stroke-linecap="round"/>
+
+      <!-- Soft Top Glass Specular Sheen -->
+      <rect x="64" y="64" width="384" height="112" fill="url(#topSheen)"/>
+    </g>
+
+    <!-- Crisp Dual-Tone Outer Glass Border (keeps icon clear on BOTH light and dark surfaces) -->
+    <rect x="66" y="66" width="380" height="380" rx="86" stroke="url(#outerRim)" stroke-width="4"/>
+  </g>
+</svg>
